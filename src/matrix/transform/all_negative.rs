@@ -1,6 +1,13 @@
 use crate::matrix::find::largest_element_by_length::chechel as said;
 use crate::vector::transform::all_negative::chechel as raciel;
-pub fn chechel(matrix: &[Vec<f64>], print: bool, explain: bool) -> Vec<Vec<f64>> {
+pub fn chechel(matrix: &[Vec<f64>], explain: bool, print: bool) -> Vec<Vec<f64>> {
+    if matrix.is_empty() {
+        panic!("The matrix empty")
+    } else if matrix[0].is_empty() {
+        panic!("The first row of the matrix is empty")
+    } else if matrix.iter().any(|x| x.len() != matrix[0].len()) {
+        panic!("The rows are not the same size bewteen them")
+    }
     let mut x: Vec<Vec<f64>> = Vec::new();
     for i in matrix {
         x.push(raciel(&i, false, false));

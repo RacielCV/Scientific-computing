@@ -7,6 +7,26 @@ pub fn chechel(
     explain: bool,
     print: bool,
 ) -> Vec<Vec<f64>> {
+    if first_matrix.is_empty() {
+        panic!("The matrix empty")
+    } else if first_matrix[0].is_empty() {
+        panic!("the first row of the matrix is empty")
+    } else if first_matrix
+        .iter()
+        .any(|x| x.len() != first_matrix[0].len())
+    {
+        panic!("the rows are not the same size bewteen them")
+    }
+    if second_matrix.is_empty() {
+        panic!("The matrix empty")
+    } else if second_matrix[0].is_empty() {
+        panic!("the first row of the matrix is empty")
+    } else if second_matrix
+        .iter()
+        .any(|x| x.len() != second_matrix[0].len())
+    {
+        panic!("the rows are not the same size bewteen them")
+    }
     if first_matrix.len() != second_matrix.len()
         || first_matrix
             .iter()

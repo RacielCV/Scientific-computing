@@ -1,24 +1,31 @@
-pub fn chechel(m1: &[Vec<f64>], print: bool) -> bool {
-    if m1.is_empty() {
+pub fn chechel(matrix: &[Vec<f64>], print: bool) -> bool {
+    if matrix.is_empty() {
+        panic!("The matrix empty")
+    } else if matrix[0].is_empty() {
+        panic!("The first row of the matrix is empty")
+    } else if matrix.iter().any(|x| x.len() != matrix[0].len()) {
+        panic!("The rows are not the same size bewteen them")
+    }
+    if matrix.is_empty() {
         panic!("The matrix is empty")
     }
-    if m1.len() != m1[0].len() {
+    if matrix.len() != matrix[0].len() {
         panic!("Is not a square matrix")
     }
     let mut x = true;
-    for i in 0..m1.len() {
-        if m1[i][i] == 0.0 {
+    for i in 0..matrix.len() {
+        if matrix[i][i] == 0.0 {
             panic!("Some element in the diagonal is 0")
         }
-        for j in 0..m1.len() {
-            if i < j && m1[i][j] != 0.0 {
+        for j in 0..matrix.len() {
+            if i < j && matrix[i][j] != 0.0 {
                 x = false;
             }
         }
     }
     if print {
-        for i in m1 {
-            let y1 = m1
+        for i in matrix {
+            let y1 = matrix
                 .iter()
                 .flatten()
                 .map(|x| format!("{x:?}").len())

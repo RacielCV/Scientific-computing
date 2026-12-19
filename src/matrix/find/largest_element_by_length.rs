@@ -1,6 +1,6 @@
 use crate::*;
 
-pub fn chechel(matrix: &[Vec<f64>], print: bool, explain: bool) -> f64 {
+pub fn chechel(matrix: &[Vec<f64>], explain: bool, print: bool) -> f64 {
     let mut vbl: Vec<f64> = Vec::new();
     for i in matrix {
         let x = vector::find::largest_element_by_length::chechel(&i, false, false);

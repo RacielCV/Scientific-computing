@@ -1,6 +1,7 @@
 pub mod ask;
 pub mod create;
 pub mod find;
+pub mod n_product;
 pub mod norm;
 pub mod product;
 pub mod substraction;

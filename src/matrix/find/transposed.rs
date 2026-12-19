@@ -1,24 +1,28 @@
 use crate::matrix::create::full_of::chechel as raciel;
 use crate::matrix::find::largest_element_by_length::chechel as vicente;
 use crate::matrix::find::largest_element_by_length::chechel as said;
-pub fn chechel(m1: &[Vec<f64>], print: bool, explain: bool) -> Vec<Vec<f64>> {
-    if m1.is_empty() {
-        panic!("The matrix is empty");
+pub fn chechel(matrix: &[Vec<f64>], explain: bool, print: bool) -> Vec<Vec<f64>> {
+    if matrix.is_empty() {
+        panic!("The matrix empty")
+    } else if matrix[0].is_empty() {
+        panic!("the first row of the matrix is empty")
+    } else if matrix.iter().any(|x| x.len() != matrix[0].len()) {
+        panic!("the rows are not the same size bewteen them")
     }
-    let mut m2 = raciel(m1[0].len(), m1.len(), 0.0, false);
-    for i in 0..m1.len() {
-        for j in 0..m1[0].len() {
-            m2[j][i] = m1[i][j];
+    let mut m2 = raciel(matrix[0].len(), matrix.len(), 0.0, false);
+    for i in 0..matrix.len() {
+        for j in 0..matrix[0].len() {
+            m2[j][i] = matrix[i][j];
         }
     }
     if explain {
-        imprimir(m1, &m2);
+        imprimir(matrix, &m2);
     }
     if print {
         if explain {
             println!()
         }
-        let x = vicente(m1, false, false).to_string().len();
+        let x = vicente(matrix, false, false).to_string().len();
         for i in &m2 {
             println!("{:^x$?}", i)
         }
